@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+    --color-accent-purple: #B14EFF;
+    --color-accent-purple-dark: #8B3ECC;
+}
+
+body {
+    background-color: #0D0D0D;
+    color: #FFFFFF;
+}

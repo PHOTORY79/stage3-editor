@@ -1,0 +1,391 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI Film Framework 5.0 - Stage 3 Video Prompt Generation Schema",
+  "description": "Stage 3 영상 프롬프트 생성 결과물의 구조 검증 스키마 (v1.3)",
+  "version": "1.3",
+  "type": "object",
+  "required": [
+    "film_id",
+    "stage",
+    "timestamp",
+    "video_prompts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "film_id": {
+      "type": "string",
+      "pattern": "^FILM_[0-9]{6}$",
+      "description": "영화 ID - Stage 1, 2와 동일 (예: FILM_202501)"
+    },
+    "stage": {
+      "type": "string",
+      "const": "stage3_prompt_generation",
+      "description": "스테이지 식별자 - 고정값"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "생성 타임스탬프 - ISO 8601 형식 (예: 2025-01-17T10:00:00Z)"
+    },
+    "video_prompts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene_prompt"
+      },
+      "description": "씬별 프롬프트 배열 - 기본 5개 씬 단위"
+    }
+  },
+  "$defs": {
+    "scene_prompt": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "common_prompt",
+        "shot_prompt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{2}$",
+          "description": "씬 ID (예: S01, S02)"
+        },
+        "common_prompt": {
+          "$ref": "#/$defs/common_prompt"
+        },
+        "shot_prompt": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/shot_prompt_item"
+          },
+          "description": "샷별 프롬프트 배열"
+        }
+      }
+    },
+    "common_prompt": {
+      "type": "object",
+      "required": [
+        "full",
+        "compressed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "full": {
+          "$ref": "#/$defs/common_prompt_full"
+        },
+        "compressed": {
+          "type": "string",
+          "minLength": 1,
+          "description": "50% 압축된 공통 프롬프트 텍스트 - 섹션 2.3 참조"
+        }
+      }
+    },
+    "common_prompt_full": {
+      "type": "object",
+      "required": [
+        "scene_setup",
+        "cinematic_setup"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "scene_setup": {
+          "$ref": "#/$defs/scene_setup"
+        },
+        "consistency_references": {
+          "$ref": "#/$defs/consistency_references"
+        },
+        "cinematic_setup": {
+          "$ref": "#/$defs/cinematic_setup"
+        },
+        "narration": {
+          "$ref": "#/$defs/narration"
+        }
+      },
+      "description": "공통 프롬프트 전체 버전 - narration은 선택적"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "scene",
+        "seed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "type": "string",
+          "pattern": "^[0-9]{3}$",
+          "description": "씬 번호 - 3자리 제로패딩 (예: 001, 002)"
+        },
+        "seed": {
+          "type": "string",
+          "pattern": "^[0-9]{8}$",
+          "description": "시드 번호 - MMDDHHMI 형식 8자리 (예: 01241530)"
+        }
+      }
+    },
+    "scene_setup": {
+      "type": "object",
+      "required": [
+        "representation",
+        "quality_enhancement",
+        "core_concept",
+        "visual_style"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "representation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "표현 매체 - 타입, 렌더링 품질, 질감 톤 (예: photo-realistic cinematic, ultra-detailed, 35mm film grain)"
+        },
+        "quality_enhancement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "화질 개선 프롬프트 - 장르별 삽입"
+        },
+        "core_concept": {
+          "type": "string",
+          "minLength": 1,
+          "description": "핵심 콘셉트 - 1문장, 15-25단어 권장"
+        },
+        "visual_style": {
+          "type": "string",
+          "minLength": 1,
+          "description": "시각 스타일 - 감독/아티스트명 + 스타일 특징 + 색상 팔레트"
+        }
+      }
+    },
+    "consistency_references": {
+      "type": "object",
+      "required": [
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/character_reference"
+          },
+          "description": "캐릭터 참조 배열 - 선택적 (캐릭터가 있는 경우만)"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "장소 설명 - Stage 1 visual_blocks.locations 참조"
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "description": "제품/소품 설명 - 선택적 (있는 경우만)"
+        }
+      }
+    },
+    "character_reference": {
+      "type": "object",
+      "required": [
+        "name",
+        "voice_tone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "캐릭터 이름"
+        },
+        "voice_tone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "음성 톤 - Stage 1 voice_style 참조"
+        }
+      }
+    },
+    "cinematic_setup": {
+      "type": "object",
+      "required": [
+        "lighting_color_design",
+        "sound_atmosphere",
+        "directing_intention"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lighting_color_design": {
+          "$ref": "#/$defs/lighting_color_design"
+        },
+        "sound_atmosphere": {
+          "$ref": "#/$defs/sound_atmosphere"
+        },
+        "directing_intention": {
+          "$ref": "#/$defs/directing_intention"
+        }
+      }
+    },
+    "lighting_color_design": {
+      "type": "object",
+      "required": [
+        "technique",
+        "quality",
+        "temperature",
+        "palette"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "technique": {
+          "type": "string",
+          "minLength": 1,
+          "description": "조명 기법 (예: Low-key lighting with practical sources)"
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1,
+          "description": "조명 품질 - Hard/Soft/Diffused"
+        },
+        "temperature": {
+          "type": "string",
+          "minLength": 1,
+          "description": "색온도 (예: Warm tungsten 3200K)"
+        },
+        "palette": {
+          "type": "string",
+          "minLength": 1,
+          "description": "색상 팔레트 - 3-5개 색상 키워드"
+        }
+      }
+    },
+    "sound_atmosphere": {
+      "type": "object",
+      "required": [
+        "ambient",
+        "bgm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ambient": {
+          "type": "string",
+          "minLength": 1,
+          "description": "환경음 레이어 - 구체적 사운드 요소 나열"
+        },
+        "bgm": {
+          "type": "string",
+          "minLength": 1,
+          "description": "배경음악 - 스타일, BPM, 강도"
+        }
+      }
+    },
+    "directing_intention": {
+      "type": "object",
+      "required": [
+        "purpose",
+        "visual_rule",
+        "pacing",
+        "do",
+        "dont"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "연출 목적 - 씬의 의도"
+        },
+        "visual_rule": {
+          "type": "string",
+          "minLength": 1,
+          "description": "프레이밍/구도 규칙"
+        },
+        "pacing": {
+          "type": "string",
+          "minLength": 1,
+          "description": "전체 리듬 - 템포와 긴장감"
+        },
+        "do": {
+          "type": "string",
+          "minLength": 1,
+          "description": "강조할 것"
+        },
+        "dont": {
+          "type": "string",
+          "minLength": 1,
+          "description": "금지할 것"
+        }
+      }
+    },
+    "narration": {
+      "type": "object",
+      "required": [
+        "voice",
+        "pace"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "voice": {
+          "type": "string",
+          "minLength": 1,
+          "description": "나레이터 음성 - 성별, 나이대, 톤, 음색"
+        },
+        "pace": {
+          "type": "string",
+          "minLength": 1,
+          "description": "속도, 리듬"
+        },
+        "full_script": {
+          "type": "string",
+          "minLength": 1,
+          "description": "전체 나레이션 스크립트 - 선택적 (전체 나레이션인 경우)"
+        }
+      },
+      "description": "나레이션 - 선택적 필드 (나레이션이 있는 경우만 포함)"
+    },
+    "shot_prompt_item": {
+      "type": "object",
+      "required": [
+        "shot_id",
+        "shot_type",
+        "duration",
+        "shot_list_prompt",
+        "timestamp_prompt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shot_id": {
+          "type": "string",
+          "pattern": "^S[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}$",
+          "description": "샷 ID - S00.00.00 형식 (예: S01.01.01)"
+        },
+        "shot_type": {
+          "type": "string",
+          "enum": [
+            "ESTABLISHING",
+            "NARRATIVE",
+            "INSERT",
+            "REACTION",
+            "FINAL"
+          ],
+          "description": "서사 태그 - 5가지 유형"
+        },
+        "duration": {
+          "type": "string",
+          "pattern": "^[0-9]+s$",
+          "description": "샷 지속 시간 - Stage 2의 camera_movement.duration 값 (예: 3s, 5s)"
+        },
+        "shot_list_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shot List 형식 프롬프트 - Sora2용, 키:값 구조, \\n으로 줄바꿈"
+        },
+        "timestamp_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Timestamp 형식 프롬프트 - 범용, 콤마 분리, 타임스탬프 미포함 (웹에서 추가)"
+        }
+      }
+    }
+  }
+}

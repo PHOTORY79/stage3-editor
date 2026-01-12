@@ -1,0 +1,107 @@
+{
+  "film_id": "FILM_202501",
+  "stage": "stage3_prompt_generation",
+  "timestamp": "2025-01-17T10:00:00Z",
+  "video_prompts": [
+    {
+      "scene_id": "S01",
+      "common_prompt": {
+        "full": {
+          "metadata": {
+            "scene": "001",
+            "seed": "01241530"
+          },
+          "scene_setup": {
+            "representation": "photo-realistic cinematic, ultra-detailed, 35mm film grain",
+            "quality_enhancement": "vivid daylight color, crisp contrast, high saturation, clean highlights, cinematic pop-color grading, vibrant Korean commercial tone, natural skin tone with bright clarity, deep color depth, no bloom, no faded exposure",
+            "core_concept": "A silent exchange in a steamy boiler room where an egg holds a secret hologram.",
+            "visual_style": "Ridley Scott-inspired industrial realism with sharp contrast and metallic palette."
+          },
+          "consistency_references": {
+            "characters": [
+              {
+                "name": "Q",
+                "voice_tone": "male 40s, firm baritone, measured pace, deliberate pauses"
+              },
+              {
+                "name": "Courier",
+                "voice_tone": "male 30s, neutral mid-range, steady delivery, no inflection"
+              }
+            ],
+            "location": "Narrow industrial boiler room with steel pipes running overhead, dripping valves, rust-coated walls with peeling paint, concrete floor with oil stains, single red emergency lamp casting dim glow, scattered tools on metal workbench.",
+            "product": "Holographic Egg: Small oval object, porcelain-white surface with fine cracks, condensation beads visible, faint warm amber glow from within, seamless surface, palm-sized."
+          },
+          "cinematic_setup": {
+            "lighting_color_design": {
+              "technique": "Low-key lighting with practical sources (red emergency lamp as key)",
+              "quality": "Hard light with deep shadows",
+              "temperature": "Warm tungsten (3200K) key, cool cyan (5600K) rim through steam",
+              "palette": "amber, teal, iron grey, rust red"
+            },
+            "sound_atmosphere": {
+              "ambient": "constant steam hiss, metallic echo from pipes, rhythmic valve drip every 3 seconds",
+              "bgm": "minimal ambient drone, 85 BPM, low intensity"
+            },
+            "directing_intention": {
+              "purpose": "Contrast industrial decay with calm human exchange",
+              "visual_rule": "Frame subjects low behind pipes, emphasize reflections on wet metal surfaces",
+              "pacing": "Deliberate and measured, tension builds through silence not motion",
+              "do": "Emphasize reflections and metallic textures",
+              "dont": "Add unnecessary camera movement or VFX glow"
+            }
+          },
+          "narration": {
+            "voice": "male, 50s, authoritative yet warm, baritone, documentary tone",
+            "pace": "measured with deliberate pauses for emphasis",
+            "full_script": "Narrator says in English, \"In 1945, everything changed. The egg held secrets no one could imagine. By dawn, the truth would emerge, and the world would never be the same.\""
+          }
+        },
+        "compressed": "Scene: 001 | Seed: 01241530\n\nRepresentation: photo-realistic cinematic, 35mm grain\nCore Concept: Silent exchange in steamy boiler room where egg holds secret hologram.\nVisual Style: Ridley Scott industrial realism, metallic palette.\n\nCharacter: Q's Voice: firm baritone, measured\nCharacter: Courier's Voice: neutral mid-range, steady\n\nLocation: Industrial boiler room, steel pipes overhead, rust walls, red emergency lamp.\n\nProduct: Holographic Egg - porcelain surface, amber glow, palm-sized.\n\nLighting: Low-key, warm/cool contrast, amber/teal palette.\n\nSound: Steam hiss, valve drip | BGM: ambient drone 85 BPM.\n\nDirecting: Contrast decay with calm exchange | Pacing: Deliberate, tension through silence.\n\nNarration: Male 50s baritone, measured pace | Script: \"In 1945, everything changed. The egg held secrets. By dawn, truth would emerge.\""
+      },
+      "shot_prompt": [
+        {
+          "shot_id": "S01.01.01",
+          "shot_type": "ESTABLISHING",
+          "duration": "3s",
+          "shot_list_prompt": "(ESTABLISHING):\nCamera: slow crane_down from high-angle to eye-level\nAction: Q stands motionless beneath pipes, hands clasped behind back, jaw set firm, steam rises slowly through rusted grates\nTransition: [cut]",
+          "timestamp_prompt": "[slow crane_down from high-angle to eye-level], establishing shot, Q stands motionless beneath pipes, hands clasped behind back, jaw set firm, steam rises slowly through rusted grates, [cut]"
+        },
+        {
+          "shot_id": "S01.02.01",
+          "shot_type": "INSERT",
+          "duration": "3s",
+          "shot_list_prompt": "(INSERT):\nCamera: slow dolly_in from medium shot to close-up\nAction: Q reaches into coat, retrieves small wrapped object, fingers brush coarse fabric, paper crinkles softly\n[Lighting+: practical red lamp casts amber edge on hands]\nTransition: [dissolve]",
+          "timestamp_prompt": "[slow dolly_in from medium shot to close-up], insert shot, Q reaches into coat, retrieves small wrapped object, fingers brush coarse fabric, paper crinkles softly, [Lighting+: practical red lamp casts amber edge on hands], [dissolve]"
+        },
+        {
+          "shot_id": "S01.03.01",
+          "shot_type": "NARRATIVE",
+          "duration": "4s",
+          "shot_list_prompt": "(NARRATIVE):\nCamera: slow push_in from medium shot to ECU\nAction: Q extends egg toward Courier, hologram flickers to life, blue light pulses outward, both faces illuminated\nDialogue: Q says in English, \"More than breakfast.\" (lip-sync, Q's voice tone)\nSpecial FX: Hologram - hologram projection, blue data stream\n[Pacing→: slows to near-stillness, breath held]\nTransition: [cut]\n[Intent: Maximize tension, isolate critical moment, reveal hologram as turning point]",
+          "timestamp_prompt": "[slow push_in from medium shot to ECU], narrative shot, Q extends egg toward Courier, hologram flickers to life, blue light pulses outward, both faces illuminated, Q says in English, \"More than breakfast.\" (lip-sync, Q's voice tone), Hologram - hologram projection, blue data stream, [Pacing→: slows to near-stillness, breath held], [Intent: Maximize tension, isolate critical moment, reveal hologram as turning point], [cut]"
+        },
+        {
+          "shot_id": "S01.03.02",
+          "shot_type": "NARRATIVE",
+          "duration": "3s",
+          "shot_list_prompt": "(NARRATIVE):\nCamera: slow push_in from close-up to ECU\nAction: Courier takes egg carefully, fingers tremble as they touch surface, breath catches mid-inhale\nDialogue: Courier says in Korean, \"난 전달할 뿐, 판단하지 않아.\" (lip-sync, Courier's voice tone)\n[Lighting+: Blue hologram light erupts from egg, floods frame]\n[SFX: sharp crack echo, hologram hum rises]\nSpecial FX: Time Manipulation - slow-mo, duration 2s\n[Pacing→: time stretches, isolates critical moment]\nTransition: [cut]",
+          "timestamp_prompt": "[slow push_in from close-up to ECU], narrative shot, Courier takes egg carefully, fingers tremble as they touch surface, breath catches mid-inhale, Courier says in Korean, \"난 전달할 뿐, 판단하지 않아.\" (lip-sync, Courier's voice tone), [Lighting+: Blue hologram light erupts from egg, floods frame], [SFX: sharp crack echo, hologram hum rises], Time Manipulation - slow-mo, duration 2s, [Pacing→: time stretches, isolates critical moment], [cut]"
+        },
+        {
+          "shot_id": "S01.04.01",
+          "shot_type": "REACTION",
+          "duration": "2s",
+          "shot_list_prompt": "(REACTION):\nCamera: static\nAction: Courier's eyes widen fractionally, fingers close around egg, weight settles into palm\nTransition: [dissolve]",
+          "timestamp_prompt": "[static], reaction shot, Courier's eyes widen fractionally, fingers close around egg, weight settles into palm, [dissolve]"
+        },
+        {
+          "shot_id": "S01.05.01",
+          "shot_type": "FINAL",
+          "duration": "3s",
+          "shot_list_prompt": "(FINAL):\nCamera: slow crane_up from eye-level to high-angle\nAction: figures recede into steam, silhouettes merge with pipes, footsteps echo then fade\n[Sound↓: BGM−: drone fades completely, only valve drip remains]\nTransition: [fade]\n[Intent: Leave viewer with lingering mystery, dissolution into environment suggests incomplete resolution]",
+          "timestamp_prompt": "[slow crane_up from eye-level to high-angle], final shot, figures recede into steam, silhouettes merge with pipes, footsteps echo then fade, [Sound↓: BGM−: drone fades completely, only valve drip remains], [Intent: Leave viewer with lingering mystery, dissolution into environment suggests incomplete resolution], [fade]"
+        }
+      ]
+    }
+  ]
+}
